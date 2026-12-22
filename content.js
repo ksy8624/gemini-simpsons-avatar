@@ -247,35 +247,96 @@
   });
 
   // ------------------------------
-  // Gemini Web UI State Observer
+  // Site-Aware AI State Observer (Gemini / ChatGPT / Claude)
   // ------------------------------
+  const host = (window.location.hostname || '').toLowerCase();
+  const SITE_ADAPTERS = {
+    gemini: {
+      stopSelectors: [
+        'button[aria-label*="Stop"]',
+        'button[aria-label*="stop"]',
+        'button[aria-label*="중지"]',
+        'button.stop-button',
+        'mat-icon[fonticon="stop"]',
+      ],
+      responseSelectors: [
+        'model-response',
+        'message-content',
+        '.model-response-text',
+        '.response-container-content',
+      ],
+      sendSelectors: ['button[aria-label*="Send"]', 'button[aria-label*="보내기"]'],
+    },
+    chatgpt: {
+      stopSelectors: [
+        'button[data-testid="stop-button"]',
+        'button[aria-label*="Stop"]',
+        'button[aria-label*="중지"]',
+      ],
+      responseSelectors: [
+        '[data-message-author-role="assistant"]',
+        '.agent-turn .markdown',
+      ],
+      sendSelectors: [
+        'button[data-testid="send-button"]',
+        'button[aria-label*="Send"]',
+        'button[aria-label*="보내기"]',
+      ],
+    },
+    claude: {
+      stopSelectors: [
+        '[data-is-streaming="true"]',
+        'button[aria-label*="Stop"]',
+        'button[aria-label*="중지"]',
+      ],
+      responseSelectors: [
+        '[data-is-streaming]',
+        '.font-claude-response',
+        '.font-claude-message',
+        '[data-testid*="assistant"]',
+      ],
+      sendSelectors: [
+        'button[aria-label*="Send"]',
+        'button[aria-label*="보내기"]',
+        'button[data-testid="send-button"]',
+      ],
+    },
+  };
+
+  const activeAdapter = host.includes('chatgpt.com') || host.includes('chat.openai.com')
+    ? SITE_ADAPTERS.chatgpt
+    : host.includes('claude.ai')
+    ? SITE_ADAPTERS.claude
+    : SITE_ADAPTERS.gemini;
+
   let lastResponseLength = 0;
   let lastGrowthAt = 0;
   let submittedAt = 0;
   let happyUntil = 0;
 
+  function isVisibleElement(el) {
+    if (!el) return false;
+    const rect = el.getBoundingClientRect();
+    return rect.width > 0 && rect.height > 0;
+  }
+
   function hasStopButton() {
-    const selectors = [
-      'button[aria-label*="Stop"]',
-      'button[aria-label*="stop"]',
-      'button[aria-label*="중지"]',
-      'button.stop-button',
-      'mat-icon[fonticon="stop"]',
-    ];
-    return selectors.some((sel) => {
+    return activeAdapter.stopSelectors.some((sel) => {
       const el = document.querySelector(sel);
       if (!el) return false;
-      const rect = el.getBoundingClientRect();
-      return rect.width > 0 && rect.height > 0;
+      // data-is-streaming="true" can match container elements; check visibility cleanly
+      return isVisibleElement(el);
     });
   }
 
   function getLatestResponseText() {
-    const nodes = document.querySelectorAll(
-      'model-response, message-content, .model-response-text, .response-container-content'
-    );
-    if (!nodes.length) return '';
-    return (nodes[nodes.length - 1].textContent || '').trim();
+    for (const sel of activeAdapter.responseSelectors) {
+      const nodes = document.querySelectorAll(sel);
+      if (nodes.length > 0) {
+        return (nodes[nodes.length - 1].textContent || '').trim();
+      }
+    }
+    return '';
   }
 
   setInterval(() => {
@@ -357,8 +418,15 @@
     (e) => {
       const btn = e.target && e.target.closest ? e.target.closest('button') : null;
       if (!btn) return;
+      const matched = activeAdapter.sendSelectors.some((sel) => {
+        try {
+          return btn.matches(sel);
+        } catch {
+          return false;
+        }
+      });
       const label = (btn.getAttribute('aria-label') || '').toLowerCase();
-      if (label.includes('send') || label.includes('보내기') || label.includes('submit')) {
+      if (matched || label.includes('send') || label.includes('보내기') || label.includes('submit')) {
         submittedAt = Date.now();
         setState('thinking');
       }

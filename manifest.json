@@ -1,19 +1,34 @@
 {
   "manifest_version": 3,
-  "name": "Gemini 3D Otter Avatar",
-  "version": "2.0.1",
-  "description": "Animated 3D otter pilot avatar overlay for Gemini Web with 6+ expressions and a monotonic progress bar.",
+  "name": "AI 3D Otter Avatar (Gemini / ChatGPT / Claude)",
+  "version": "2.1.0",
+  "description": "Animated 3D otter pilot avatar overlay for Gemini, ChatGPT, and Claude with 6+ expressions and a monotonic progress bar.",
   "permissions": ["storage"],
-  "host_permissions": ["https://gemini.google.com/*"],
+  "host_permissions": [
+    "https://gemini.google.com/*",
+    "https://chatgpt.com/*",
+    "https://chat.openai.com/*",
+    "https://claude.ai/*"
+  ],
   "web_accessible_resources": [
     {
       "resources": ["assets/otter/*.jpg"],
-      "matches": ["https://gemini.google.com/*"]
+      "matches": [
+        "https://gemini.google.com/*",
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*",
+        "https://claude.ai/*"
+      ]
     }
   ],
   "content_scripts": [
     {
-      "matches": ["https://gemini.google.com/*"],
+      "matches": [
+        "https://gemini.google.com/*",
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*",
+        "https://claude.ai/*"
+      ],
       "css": ["styles.css"],
       "js": ["content.js"],
       "run_at": "document_idle"
@@ -21,6 +36,6 @@
   ],
   "action": {
     "default_popup": "popup.html",
-    "default_title": "Gemini 3D Otter Avatar"
+    "default_title": "AI 3D Otter Avatar"
   }
 }
