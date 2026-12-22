@@ -5,7 +5,14 @@ flood-fills that background from the image border, drops small leftover
 specks (e.g. the faint AI sparkle mark in a corner), softens the edge and
 writes <name>.webp next to each <name>.jpg.
 
+Some animal pictures stand on a floor that fades from gray to white and
+carries a soft gray shadow. With --floor, any grayish (low-color) light
+pixel joined to the border counts as background too, so the floor and
+shadow go away. Don't use it for subjects with large pale-gray areas on
+their edge (the owl), which it could eat into.
+
 Usage:  python tools/cutout.py assets/otter assets/otter/engineer
+        python tools/cutout.py --floor assets/animals/cat assets/animals/dog
 Needs:  pip install pillow numpy
 """
 import sys
@@ -17,6 +24,8 @@ from PIL import Image, ImageFilter
 
 EXPRESSIONS = ["idle", "happy", "thinking", "talking", "surprised", "wink", "sleepy"]
 TOL = 14  # max per-channel difference from the background color
+FLOOR_CHROMA = 16  # --floor: max (max channel - min channel) for gray pixels
+FLOOR_MIN_LIGHT = 150  # --floor: darker pixels are never background
 
 
 def flood(mask, seeds):
@@ -49,13 +58,16 @@ def components(mask):
     return comps
 
 
-def cutout(src: Path) -> Image.Image:
+def cutout(src: Path, floor: bool = False) -> Image.Image:
     im = Image.open(src).convert("RGB")
     arr = np.asarray(im).astype(np.int16)
     h, w, _ = arr.shape
     border = np.concatenate([arr[0], arr[-1], arr[:, 0], arr[:, -1]])
     bg = np.median(border, axis=0)
     bg_like = (np.abs(arr - bg) < TOL).all(axis=2)
+    if floor:
+        chroma = arr.max(axis=2) - arr.min(axis=2)
+        bg_like |= (chroma <= FLOOR_CHROMA) & (arr.min(axis=2) >= FLOOR_MIN_LIGHT)
     seeds = [(0, x) for x in range(w)] + [(h - 1, x) for x in range(w)]
     seeds += [(y, 0) for y in range(h)] + [(y, w - 1) for y in range(h)]
     background = flood(bg_like, seeds)
@@ -77,14 +89,16 @@ def cutout(src: Path) -> Image.Image:
     return out
 
 
-def main(dirs):
-    for d in map(Path, dirs):
+def main(args):
+    floor = "--floor" in args
+    dirs = [a for a in args if a != "--floor"]
+    for d in map(Path, dirs or ["assets/otter", "assets/otter/engineer"]):
         for name in EXPRESSIONS:
             src = d / f"{name}.jpg"
             dst = d / f"{name}.webp"
-            cutout(src).save(dst, "WEBP", quality=88, method=6)
+            cutout(src, floor).save(dst, "WEBP", quality=88, method=6)
             print(f"{dst}  {dst.stat().st_size // 1024} KB")
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:] or ["assets/otter", "assets/otter/engineer"])
+    main(sys.argv[1:])

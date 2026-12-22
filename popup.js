@@ -7,10 +7,11 @@ const isKo = uiLang.startsWith('ko');
 
 const I18N = isKo
   ? {
-      title: 'AI 3D 수달 아바타',
-      subtitle: '움직이는 표정 7종 + 옷 2벌',
-      skinLabel: '옷 고르기',
-      skins: { pilot: '조종사', engineer: 'AI 엔지니어' },
+      title: 'AI 3D 아바타',
+      subtitle: '사이트별 동물 + 수달 옷 2벌 · 표정 7종',
+      skinLabel: '캐릭터 고르기',
+      skins: { animal: '사이트 동물', pilot: '수달 조종사', engineer: '수달 엔지니어' },
+      animalHint: 'Claude 고양이 · ChatGPT 강아지 · Gemini 부엉이',
       exprLabel: '표정 & 움직임 테스트',
       sizeLabel: '아바타 크기',
       hideAvatar: '아바타 숨기기',
@@ -26,10 +27,11 @@ const I18N = isKo
       },
     }
   : {
-      title: 'AI 3D Otter Avatar',
-      subtitle: '7 animated expressions + 2 outfits',
-      skinLabel: 'Outfit',
-      skins: { pilot: 'Pilot', engineer: 'AI Engineer' },
+      title: 'AI 3D Avatar',
+      subtitle: 'Site animals + 2 otter outfits · 7 expressions',
+      skinLabel: 'Character',
+      skins: { animal: 'Site animal', pilot: 'Otter pilot', engineer: 'Otter engineer' },
+      animalHint: 'Claude cat · ChatGPT dog · Gemini owl',
       exprLabel: 'Expression & motion test',
       sizeLabel: 'Avatar size',
       hideAvatar: 'Hide avatar',
@@ -51,6 +53,7 @@ document.getElementById('subtitle').textContent = I18N.subtitle;
 document.getElementById('expr-label').textContent = I18N.exprLabel;
 document.getElementById('size-label').textContent = I18N.sizeLabel;
 document.getElementById('skin-label').textContent = I18N.skinLabel;
+document.querySelector('.skin-btn[data-skin="animal"]').title = I18N.animalHint;
 document.querySelectorAll('.skin-btn[data-skin]').forEach((btn) => {
   btn.querySelector('span').textContent = I18N.skins[btn.dataset.skin] || btn.dataset.skin;
 });
@@ -63,7 +66,7 @@ const scaleRange = document.getElementById('scale-range');
 const scaleVal = document.getElementById('scale-val');
 const visibleBtn = document.getElementById('visible-btn');
 
-const DEFAULTS = { scale: 1.0, visible: true, skin: 'pilot' };
+const DEFAULTS = { scale: 1.0, visible: true, skin: 'animal' };
 
 function render(cfg) {
   scaleRange.value = cfg.scale;
@@ -71,8 +74,8 @@ function render(cfg) {
   visibleBtn.textContent = cfg.visible ? I18N.hideAvatar : I18N.showAvatar;
   visibleBtn.classList.toggle('off', !cfg.visible);
   document.querySelectorAll('.skin-btn[data-skin]').forEach((btn) => {
-    // Older versions stored other values (e.g. 'otter'); treat them as the default pilot.
-    const skin = I18N.skins[cfg.skin] ? cfg.skin : 'pilot';
+    // Older versions stored other values (e.g. 'otter'); treat them as the default site animal.
+    const skin = I18N.skins[cfg.skin] ? cfg.skin : 'animal';
     btn.classList.toggle('active', btn.dataset.skin === skin);
   });
 }

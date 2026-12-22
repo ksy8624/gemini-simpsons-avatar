@@ -41,9 +41,29 @@
   const BASE_W = 240;
   const BASE_H = 290;
 
-  // Outfits ("skins"): each folder holds the same 7 expression images
+  // Which chat site we are on (also drives the backdrop tint and the site animal).
+  const SITE = (() => {
+    const h = (window.location.hostname || '').toLowerCase();
+    if (h.includes('chatgpt.com') || h.includes('chat.openai.com')) return 'chatgpt';
+    if (h.includes('claude.ai')) return 'claude';
+    return 'gemini';
+  })();
+
+  // Characters ("skins"): each folder holds the same 7 expression images
   // (transparent .webp cutouts made by tools/cutout.py from the .jpg originals).
-  const SKIN_DIRS = { pilot: 'assets/otter', engineer: 'assets/otter/engineer' };
+  // 'animal' is the site's own mascot: Claude = cat, ChatGPT = dog, Gemini = owl.
+  const SITE_ANIMAL_DIRS = {
+    claude: 'assets/animals/cat',
+    chatgpt: 'assets/animals/dog',
+    gemini: 'assets/animals/owl',
+  };
+  const DEFAULT_SKIN = 'animal';
+  const SKIN_DIRS = {
+    animal: SITE_ANIMAL_DIRS[SITE],
+    pilot: 'assets/otter',
+    engineer: 'assets/otter/engineer',
+  };
+  const normalizeSkin = (skin) => (SKIN_DIRS[skin] ? skin : DEFAULT_SKIN);
   const EXPRESSIONS = ['idle', 'happy', 'thinking', 'talking', 'surprised', 'wink', 'sleepy'];
   const SKIN_IMAGES = {};
   if (typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.getURL) {
@@ -58,7 +78,7 @@
     });
   }
 
-  let config = { scale: 1.0, visible: true, skin: 'pilot' };
+  let config = { scale: 1.0, visible: true, skin: DEFAULT_SKIN };
   let avatarState = 'idle';
   let progressValue = 0;
   let progressStartAt = 0;
@@ -80,7 +100,7 @@
       <div id="gskin-progress-fill"></div>
     </div>
     <div id="gskin-otter-wrap" class="state-idle">
-      <img id="gskin-otter-img" alt="3D Otter Avatar" />
+      <img id="gskin-otter-img" alt="3D AI Avatar" />
     </div>
   `;
   document.body.appendChild(root);
@@ -101,7 +121,7 @@
   const skinBtn = document.getElementById('gskin-skin-btn');
 
   function updateOtterVisual(state) {
-    const images = SKIN_IMAGES[config.skin] || SKIN_IMAGES.pilot || {};
+    const images = SKIN_IMAGES[config.skin] || SKIN_IMAGES[DEFAULT_SKIN] || {};
     const key = images[state] ? state : 'idle';
     if (images[key] && otterImg.src !== images[key]) {
       otterImg.src = images[key];
@@ -179,8 +199,8 @@
   // Load saved settings & react to popup changes
   // Always start visible on a new/reloaded Gemini page so closing with × is temporary.
   if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) {
-    chrome.storage.local.get({ scale: 1.0, skin: 'pilot' }, (saved) => {
-      config = { ...config, ...saved, visible: true };
+    chrome.storage.local.get({ scale: 1.0, skin: DEFAULT_SKIN }, (saved) => {
+      config = { ...config, ...saved, skin: normalizeSkin(saved.skin), visible: true };
       chrome.storage.local.set({ visible: true });
       applyConfig();
     });
@@ -188,7 +208,7 @@
       if (area !== 'local') return;
       if (changes.scale) config.scale = Number(changes.scale.newValue) || 1.0;
       if (changes.visible) config.visible = Boolean(changes.visible.newValue);
-      if (changes.skin) config.skin = SKIN_DIRS[changes.skin.newValue] ? changes.skin.newValue : 'pilot';
+      if (changes.skin) config.skin = normalizeSkin(changes.skin.newValue);
       if (changes.previewExpr && changes.previewExpr.newValue) {
         lastActivityAt = Date.now();
         manualExprUntil = Date.now() + 4000;
@@ -210,7 +230,7 @@
   skinBtn.addEventListener('click', (e) => {
     e.stopPropagation();
     const skins = Object.keys(SKIN_DIRS);
-    const current = SKIN_DIRS[config.skin] ? config.skin : 'pilot';
+    const current = normalizeSkin(config.skin);
     config.skin = skins[(skins.indexOf(current) + 1) % skins.length];
     lastActivityAt = Date.now();
     applyConfig();
@@ -329,11 +349,7 @@
     },
   };
 
-  root.dataset.site = host.includes('chatgpt.com') || host.includes('chat.openai.com')
-    ? 'chatgpt'
-    : host.includes('claude.ai')
-    ? 'claude'
-    : 'gemini';
+  root.dataset.site = SITE;
 
   const activeAdapter = host.includes('chatgpt.com') || host.includes('chat.openai.com')
     ? SITE_ADAPTERS.chatgpt

@@ -64,7 +64,7 @@
       }
       .skin-grid {
         display: grid;
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: 1fr 1fr 1fr;
         gap: 6px;
       }
       .skin-btn {
@@ -83,6 +83,16 @@
         border-radius: 50%;
         object-fit: cover;
       }
+      .skin-btn .trio {
+        display: flex;
+        height: 48px;
+        align-items: center;
+      }
+      .skin-btn .trio img {
+        width: 30px;
+        height: 30px;
+        margin: 0 -4px;
+      }
       .skin-btn.active {
         border-color: #facc15;
       }
@@ -99,6 +109,12 @@
     <div class="card">
       <div class="label"><span id="skin-label"></span></div>
       <div class="skin-grid">
+        <button class="skin-btn" data-skin="animal" type="button">
+          <div class="trio">
+            <img src="assets/animals/cat/idle.jpg" alt="" /><img src="assets/animals/dog/idle.jpg" alt="" /><img src="assets/animals/owl/idle.jpg" alt="" />
+          </div>
+          <span></span>
+        </button>
         <button class="skin-btn" data-skin="pilot" type="button">
           <img src="assets/otter/idle.jpg" alt="" /><span></span>
         </button>

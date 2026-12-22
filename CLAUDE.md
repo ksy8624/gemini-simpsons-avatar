@@ -5,7 +5,7 @@ This file provides context and guidelines for Claude Code when continuing work o
 ## Project Overview
 
 - **Repository:** `https://github.com/ksy8624/otter-skin-for-ai` (Public, MIT License)
-- **Current Version:** `2.3.0` (Manifest V3 Chrome/Edge extension)
+- **Current Version:** `2.4.0` (Manifest V3 Chrome/Edge extension)
 - **Goal:** Floating animated **3D Otter Pilot** avatar overlay for logged-in **Gemini**, **ChatGPT**, and **Claude** web apps — zero API keys, zero extra login required.
 
 ## Repository Structure
@@ -18,6 +18,7 @@ This file provides context and guidelines for Claude Code when continuing work o
 ├── popup.html / popup.js  # Extension popup: expression preview buttons, size slider (60–160%), show/hide toggle
 ├── assets/otter/          # Pilot outfit: 7 3D otter portraits (idle, happy, thinking, talking, surprised, wink, sleepy)
 ├── assets/otter/engineer/ # AI Engineer outfit: same 7 file names (made in Google Flow / Nano Banana 3, 1024x1024 JPG)
+├── assets/animals/{cat,dog,owl}/ # Site animals: same 7 file names (Flow, otter idle used as style reference)
 ├── README.md              # English docs with expression showcase gallery
 └── LICENSE                # MIT License (Copyright (c) 2026 ksy8624)
 ```
@@ -33,8 +34,8 @@ This file provides context and guidelines for Claude Code when continuing work o
 7. **Temporary Hide (`×`):** Clicking `×` hides the avatar only for the current page session (must NOT persist `visible: false` to `chrome.storage.local`). Show the bottom-right reopen button while hidden, and reappear automatically on page reload.
 8. **Auto-sleepy:** Switch to `sleepy` after 45 seconds of inactivity; double-click triggers `wink`.
 9. **History Is Baseline:** Reply text already on the page (page load, chat switch via URL change) must NOT trigger `talking` or the progress bar. Growth only counts while generating, within 120s of a submit, or while already `thinking`/`talking`.
-10. **Outfits (Skins):** Stored as `skin` in `chrome.storage.local` (`pilot` default, `engineer`). Unknown values fall back to `pilot`. Switching applies instantly on open tabs. Change it from the popup picker or the 👕 button next to × on the overlay toolbar.
-11. **Transparent Cutouts + Site Tint:** The overlay shows `<name>.webp` cutouts (made from the `.jpg` originals by `python tools/cutout.py assets/otter assets/otter/engineer`; re-run after replacing any `.jpg`). The circle behind the otter is tinted per site via `#gskin-root[data-site]`: Claude pastel orange `#ffd6ba`, Gemini pastel blue `#c8deff`, ChatGPT pastel mint `#c4eedc`. The popup thumbnails still use the `.jpg` files.
+10. **Characters (Skins):** Stored as `skin` in `chrome.storage.local`: `animal` (default; resolves per site: Claude `cat`, ChatGPT `dog`, Gemini `owl`), `pilot`, `engineer`. Unknown values fall back to `animal`. The 👕 button cycles animal → pilot → engineer. Switching applies instantly on open tabs. Change it from the popup picker or the 👕 button next to × on the overlay toolbar.
+11. **Transparent Cutouts + Site Tint:** The overlay shows `<name>.webp` cutouts (made from the `.jpg` originals by `python tools/cutout.py assets/otter assets/otter/engineer assets/animals/owl` and `python tools/cutout.py --floor assets/animals/cat assets/animals/dog` — the cat/dog stand on a gradient floor with a shadow; re-run after replacing any `.jpg`). The circle behind the otter is tinted per site via `#gskin-root[data-site]`: Claude pastel orange `#ffd6ba`, Gemini pastel blue `#c8deff`, ChatGPT pastel mint `#c4eedc`. The popup thumbnails still use the `.jpg` files.
 
 ## Verification Commands
 
