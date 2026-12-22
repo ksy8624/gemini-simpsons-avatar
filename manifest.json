@@ -1,10 +1,16 @@
 {
   "manifest_version": 3,
-  "name": "Gemini Simpsons Avatar Skin",
-  "version": "1.0.0",
-  "description": "로그인된 Gemini 웹 화면 위에 심슨 스타일(남자/여자) 반응형 아바타 스킨을 표시합니다.",
+  "name": "Gemini 3D Otter Avatar",
+  "version": "2.0.1",
+  "description": "Animated 3D otter pilot avatar overlay for Gemini Web with 6+ expressions and a monotonic progress bar.",
   "permissions": ["storage"],
   "host_permissions": ["https://gemini.google.com/*"],
+  "web_accessible_resources": [
+    {
+      "resources": ["assets/otter/*.jpg"],
+      "matches": ["https://gemini.google.com/*"]
+    }
+  ],
   "content_scripts": [
     {
       "matches": ["https://gemini.google.com/*"],
@@ -15,6 +21,6 @@
   ],
   "action": {
     "default_popup": "popup.html",
-    "default_title": "Gemini Simpsons Avatar"
+    "default_title": "Gemini 3D Otter Avatar"
   }
 }

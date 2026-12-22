@@ -1,23 +1,17 @@
-# Gemini Simpsons Avatar
+# Gemini 3D Otter Avatar
 
-로그인된 **Gemini 웹(`gemini.google.com`)** 화면 위에 심슨가족 스타일(남자/여자) 반응형 아바타 스킨을 띄워주는 Chrome/Edge 확장 프로그램입니다.
+A lightweight Chrome/Edge extension that places an animated **3D Otter Pilot** avatar overlay on top of logged-in **Gemini Web (`gemini.google.com`)**.
 
-## 주요 기능
+## Features
 
-- **심슨 스타일 아바타 (남자 / 여자 전환):** 눈 깜빡임, 마우스 시선 추적, 숨쉬기, 립싱크 애니메이션
-- **단조 증가 가로 프로그레스 바:** 답변 진행 중(`생각 중 → 스트리밍 → 완료 100%`)일 때만 왼쪽 → 오른쪽으로 진행 (말풍선 없음)
-- **드래그 이동 & 크기 조절:** 화면 원하는 위치에 배치 가능
-- **임시 숨기기(`×`):** 현재 페이지에서만 잠시 숨겨지며, 오른쪽 아래 **`아바타 보기`** 버튼 또는 Gemini 새로고침 시 다시 표시
+- **3D Otter Pilot (7 animated states):** `idle`, `thinking`, `talking`, `happy`, `surprised`, `wink`, and `sleepy` (auto-triggers after 45s idle)
+- **Monotonic Progress Bar:** Advances smoothly left-to-right (`0% → 28% → 95% → 100%`) while Gemini thinks and streams replies (no speech bubbles)
+- **Auto Language (i18n):** Automatically follows Chrome/Windows default language (`ko` / `en`)
+- **Draggable & Temporary Hide:** Drag anywhere on screen; clicking `×` hides it only for the current tab (reappears on reload or via the bottom-right button)
 
-## 설치 방법 (Chrome / Edge)
+## Install (Chrome / Edge)
 
-1. 주소창에 `chrome://extensions` (또는 `edge://extensions`) 입력
-2. 오른쪽 위 **개발자 모드** 켜기
-3. **압축해제된 확장 프로그램을 로드합니다** 클릭
-4. 이 저장소 폴더 선택
-5. `https://gemini.google.com` 열기 또는 새로고침(`F5`)
-
-## 사용법
-
-- 아바타에 마우스를 올리면 **`남/여`** 전환 버튼과 **`×`**(숨기기) 버튼이 나타납니다.
-- 브라우저 오른쪽 위 확장 프로그램 아이콘 → **Gemini Simpsons Avatar**에서 크기 조절 및 표시/숨김을 바꿀 수 있습니다.
+1. Open `chrome://extensions` (or `edge://extensions`)
+2. Enable **Developer mode**
+3. Click **Load unpacked** and select this folder
+4. Open or refresh `https://gemini.google.com`
