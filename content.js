@@ -12,6 +12,7 @@
     ? {
         showAvatar: '아바타 보기',
         hideTitle: '숨기기',
+        skinTitle: '옷 바꾸기',
         labels: {
           idle: '대기',
           thinking: '생각 중',
@@ -25,6 +26,7 @@
     : {
         showAvatar: 'Show Avatar',
         hideTitle: 'Hide',
+        skinTitle: 'Change outfit',
         labels: {
           idle: 'IDLE',
           thinking: 'THINKING',
@@ -70,6 +72,7 @@
   root.innerHTML = `
     <div id="gskin-toolbar">
       <span id="gskin-state-pill">${I18N.labels.idle}</span>
+      <button id="gskin-skin-btn" class="gskin-mini-btn" type="button" title="${I18N.skinTitle}">👕</button>
       <button id="gskin-hide-btn" class="gskin-mini-btn" type="button" title="${I18N.hideTitle}">×</button>
     </div>
     <div id="gskin-progress" class="gskin-hidden">
@@ -94,6 +97,7 @@
   const progressEl = document.getElementById('gskin-progress');
   const progressFillEl = document.getElementById('gskin-progress-fill');
   const hideBtn = document.getElementById('gskin-hide-btn');
+  const skinBtn = document.getElementById('gskin-skin-btn');
 
   function updateOtterVisual(state) {
     const images = SKIN_IMAGES[config.skin] || SKIN_IMAGES.pilot || {};
@@ -199,6 +203,19 @@
     e.stopPropagation();
     config.visible = false;
     applyConfig();
+  });
+
+  // Cycle outfits right from the overlay (same setting as the popup picker).
+  skinBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const skins = Object.keys(SKIN_DIRS);
+    const current = SKIN_DIRS[config.skin] ? config.skin : 'pilot';
+    config.skin = skins[(skins.indexOf(current) + 1) % skins.length];
+    lastActivityAt = Date.now();
+    applyConfig();
+    if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) {
+      chrome.storage.local.set({ skin: config.skin });
+    }
   });
 
   reopenBtn.addEventListener('click', () => {

@@ -29,7 +29,7 @@ A lightweight Chrome/Edge extension that places an animated **3D Otter Pilot** a
 
 ## Features
 
-- **2 Outfits:** Switch between the classic **Pilot** and the new **AI Engineer** otter from the extension popup (your choice is remembered)
+- **2 Outfits:** Switch between the classic **Pilot** and the new **AI Engineer** otter with the 👕 button on the avatar or from the extension popup (your choice is remembered)
 - **7 Animated States:** Automatically reacts to prompt submission, thinking, streaming responses, completion, and idle time (double-click for a playful wink!)
 - **Monotonic Progress Bar:** Advances smoothly left-to-right (`0% → 28% → 95% → 100%`) while the AI thinks and streams replies — zero speech bubbles
 - **Auto Language (i18n):** Automatically follows Chrome/Windows default language (`ko` / `en`)
