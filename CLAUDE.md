@@ -5,7 +5,7 @@ This file provides context and guidelines for Claude Code when continuing work o
 ## Project Overview
 
 - **Repository:** `https://github.com/ksy8624/otter-skin-for-ai` (Public, MIT License)
-- **Current Version:** `2.1.0` (Manifest V3 Chrome/Edge extension)
+- **Current Version:** `2.1.1` (Manifest V3 Chrome/Edge extension)
 - **Goal:** Floating animated **3D Otter Pilot** avatar overlay for logged-in **Gemini**, **ChatGPT**, and **Claude** web apps — zero API keys, zero extra login required.
 
 ## Repository Structure
@@ -31,6 +31,7 @@ This file provides context and guidelines for Claude Code when continuing work o
 6. **Auto Language (i18n):** UI strings follow Chrome/Windows default language (`chrome.i18n.getUILanguage()` / `navigator.language`, `ko` / `en`).
 7. **Temporary Hide (`×`):** Clicking `×` hides the avatar only for the current page session (must NOT persist `visible: false` to `chrome.storage.local`). Show the bottom-right reopen button while hidden, and reappear automatically on page reload.
 8. **Auto-sleepy:** Switch to `sleepy` after 45 seconds of inactivity; double-click triggers `wink`.
+9. **History Is Baseline:** Reply text already on the page (page load, chat switch via URL change) must NOT trigger `talking` or the progress bar. Growth only counts while generating, within 120s of a submit, or while already `thinking`/`talking`.
 
 ## Verification Commands
 

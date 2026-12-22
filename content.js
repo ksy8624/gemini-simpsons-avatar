@@ -313,6 +313,9 @@
   let lastGrowthAt = 0;
   let submittedAt = 0;
   let happyUntil = 0;
+  // Text already on the page (loaded history, chat switches) is a baseline, not a streamed reply.
+  let baselineReady = false;
+  let lastUrl = window.location.href;
 
   function isVisibleElement(el) {
     if (!el) return false;
@@ -344,6 +347,28 @@
     const generating = hasStopButton();
     const latestText = getLatestResponseText();
     const currentLength = latestText.length;
+
+    const currentUrl = window.location.href;
+    if (!baselineReady || currentUrl !== lastUrl) {
+      baselineReady = true;
+      lastUrl = currentUrl;
+      lastResponseLength = currentLength;
+      responseStartLength = currentLength;
+      lastGrowthAt = 0;
+      return;
+    }
+
+    // Growth only counts as a reply while the AI is working or right after a prompt.
+    const expectingReply =
+      generating ||
+      now - submittedAt < 120000 ||
+      avatarState === 'thinking' ||
+      avatarState === 'talking';
+
+    if (currentLength > lastResponseLength && !expectingReply) {
+      lastResponseLength = currentLength;
+      responseStartLength = currentLength;
+    }
 
     if (currentLength > lastResponseLength) {
       lastActivityAt = now;
