@@ -71,7 +71,9 @@ function render(cfg) {
   visibleBtn.textContent = cfg.visible ? I18N.hideAvatar : I18N.showAvatar;
   visibleBtn.classList.toggle('off', !cfg.visible);
   document.querySelectorAll('.skin-btn[data-skin]').forEach((btn) => {
-    btn.classList.toggle('active', btn.dataset.skin === cfg.skin);
+    // Older versions stored other values (e.g. 'otter'); treat them as the default pilot.
+    const skin = I18N.skins[cfg.skin] ? cfg.skin : 'pilot';
+    btn.classList.toggle('active', btn.dataset.skin === skin);
   });
 }
 
