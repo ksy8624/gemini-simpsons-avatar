@@ -15,6 +15,12 @@ A lightweight Chrome/Edge extension that places an animated **3D Otter Pilot** a
 | <img src="assets/otter/idle.jpg" width="100" alt="Idle" /> | <img src="assets/otter/thinking.jpg" width="100" alt="Thinking" /> | <img src="assets/otter/talking.jpg" width="100" alt="Talking" /> | <img src="assets/otter/happy.jpg" width="100" alt="Happy" /> | <img src="assets/otter/surprised.jpg" width="100" alt="Surprised" /> | <img src="assets/otter/wink.jpg" width="100" alt="Wink" /> | <img src="assets/otter/sleepy.jpg" width="100" alt="Sleepy" /> |
 | Breathing float | Head-tilt sway | Rhythm bounce | Double hop | Spring pop | Playful salute | Cozy sway (45s idle) |
 
+### AI Engineer outfit
+
+| Idle | Thinking | Talking | Happy | Surprised | Wink | Sleepy |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| <img src="assets/otter/engineer/idle.jpg" width="100" alt="Idle" /> | <img src="assets/otter/engineer/thinking.jpg" width="100" alt="Thinking" /> | <img src="assets/otter/engineer/talking.jpg" width="100" alt="Talking" /> | <img src="assets/otter/engineer/happy.jpg" width="100" alt="Happy" /> | <img src="assets/otter/engineer/surprised.jpg" width="100" alt="Surprised" /> | <img src="assets/otter/engineer/wink.jpg" width="100" alt="Wink" /> | <img src="assets/otter/engineer/sleepy.jpg" width="100" alt="Sleepy" /> |
+
 ## Supported Sites
 
 - **Gemini:** `https://gemini.google.com`
@@ -23,11 +29,12 @@ A lightweight Chrome/Edge extension that places an animated **3D Otter Pilot** a
 
 ## Features
 
+- **2 Outfits:** Switch between the classic **Pilot** and the new **AI Engineer** otter from the extension popup (your choice is remembered)
 - **7 Animated States:** Automatically reacts to prompt submission, thinking, streaming responses, completion, and idle time (double-click for a playful wink!)
 - **Monotonic Progress Bar:** Advances smoothly left-to-right (`0% → 28% → 95% → 100%`) while the AI thinks and streams replies — zero speech bubbles
 - **Auto Language (i18n):** Automatically follows Chrome/Windows default language (`ko` / `en`)
 - **Draggable & Temporary Hide:** Drag anywhere on screen; clicking `×` hides it only for the current tab (reappears on reload or via the bottom-right button)
-- **Test Popup:** Preview all 7 expressions and resize the avatar (`60%–160%`) anytime from the extension icon
+- **Test Popup:** Pick an outfit, preview all 7 expressions and resize the avatar (`60%–160%`) anytime from the extension icon
 
 ## Install (Chrome / Edge)
 

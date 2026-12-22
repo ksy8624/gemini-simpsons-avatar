@@ -2,7 +2,7 @@
 <html>
   <head>
     <meta charset="UTF-8" />
-    <title>Gemini 3D Otter Avatar</title>
+    <title>AI 3D Otter Avatar</title>
     <style>
       * { box-sizing: border-box; margin: 0; padding: 0; }
       body {
@@ -62,6 +62,30 @@
       .toggle-btn.off {
         background: #334155;
       }
+      .skin-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+      }
+      .skin-btn {
+        background: #222736;
+        color: #e2e8f0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        padding: 6px;
+        border: 2px solid transparent;
+      }
+      .skin-btn img {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+      .skin-btn.active {
+        border-color: #facc15;
+      }
       input[type="range"] {
         width: 100%;
         accent-color: #facc15;
@@ -71,6 +95,18 @@
   <body>
     <h1 id="title"></h1>
     <p id="subtitle" class="sub"></p>
+
+    <div class="card">
+      <div class="label"><span id="skin-label"></span></div>
+      <div class="skin-grid">
+        <button class="skin-btn" data-skin="pilot" type="button">
+          <img src="assets/otter/idle.jpg" alt="" /><span></span>
+        </button>
+        <button class="skin-btn" data-skin="engineer" type="button">
+          <img src="assets/otter/engineer/idle.jpg" alt="" /><span></span>
+        </button>
+      </div>
+    </div>
 
     <div class="card">
       <div class="label"><span id="expr-label"></span></div>

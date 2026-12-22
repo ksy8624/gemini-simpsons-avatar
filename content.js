@@ -39,17 +39,23 @@
   const BASE_W = 240;
   const BASE_H = 290;
 
-  const OTTER_IMAGES = {};
+  // Outfits ("skins"): each folder holds the same 7 expression images.
+  const SKIN_DIRS = { pilot: 'assets/otter', engineer: 'assets/otter/engineer' };
+  const EXPRESSIONS = ['idle', 'happy', 'thinking', 'talking', 'surprised', 'wink', 'sleepy'];
+  const SKIN_IMAGES = {};
   if (typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.getURL) {
-    ['idle', 'happy', 'thinking', 'talking', 'surprised', 'wink', 'sleepy'].forEach((name) => {
-      const url = chrome.runtime.getURL(`assets/otter/${name}.jpg`);
-      OTTER_IMAGES[name] = url;
-      const preload = new Image();
-      preload.src = url;
+    Object.entries(SKIN_DIRS).forEach(([skin, dir]) => {
+      SKIN_IMAGES[skin] = {};
+      EXPRESSIONS.forEach((name) => {
+        const url = chrome.runtime.getURL(`${dir}/${name}.jpg`);
+        SKIN_IMAGES[skin][name] = url;
+        const preload = new Image();
+        preload.src = url;
+      });
     });
   }
 
-  let config = { scale: 1.0, visible: true };
+  let config = { scale: 1.0, visible: true, skin: 'pilot' };
   let avatarState = 'idle';
   let progressValue = 0;
   let progressStartAt = 0;
@@ -70,7 +76,7 @@
       <div id="gskin-progress-fill"></div>
     </div>
     <div id="gskin-otter-wrap" class="state-idle">
-      <img id="gskin-otter-img" alt="3D Otter Pilot Avatar" />
+      <img id="gskin-otter-img" alt="3D Otter Avatar" />
     </div>
   `;
   document.body.appendChild(root);
@@ -90,9 +96,10 @@
   const hideBtn = document.getElementById('gskin-hide-btn');
 
   function updateOtterVisual(state) {
-    const key = OTTER_IMAGES[state] ? state : 'idle';
-    if (OTTER_IMAGES[key] && otterImg.src !== OTTER_IMAGES[key]) {
-      otterImg.src = OTTER_IMAGES[key];
+    const images = SKIN_IMAGES[config.skin] || SKIN_IMAGES.pilot || {};
+    const key = images[state] ? state : 'idle';
+    if (images[key] && otterImg.src !== images[key]) {
+      otterImg.src = images[key];
     }
     otterWrap.className = `state-${key}`;
   }
@@ -167,7 +174,7 @@
   // Load saved settings & react to popup changes
   // Always start visible on a new/reloaded Gemini page so closing with × is temporary.
   if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) {
-    chrome.storage.local.get({ scale: 1.0 }, (saved) => {
+    chrome.storage.local.get({ scale: 1.0, skin: 'pilot' }, (saved) => {
       config = { ...config, ...saved, visible: true };
       chrome.storage.local.set({ visible: true });
       applyConfig();
@@ -176,6 +183,7 @@
       if (area !== 'local') return;
       if (changes.scale) config.scale = Number(changes.scale.newValue) || 1.0;
       if (changes.visible) config.visible = Boolean(changes.visible.newValue);
+      if (changes.skin) config.skin = SKIN_DIRS[changes.skin.newValue] ? changes.skin.newValue : 'pilot';
       if (changes.previewExpr && changes.previewExpr.newValue) {
         lastActivityAt = Date.now();
         manualExprUntil = Date.now() + 4000;

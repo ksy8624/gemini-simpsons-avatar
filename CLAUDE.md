@@ -5,7 +5,7 @@ This file provides context and guidelines for Claude Code when continuing work o
 ## Project Overview
 
 - **Repository:** `https://github.com/ksy8624/otter-skin-for-ai` (Public, MIT License)
-- **Current Version:** `2.1.1` (Manifest V3 Chrome/Edge extension)
+- **Current Version:** `2.2.0` (Manifest V3 Chrome/Edge extension)
 - **Goal:** Floating animated **3D Otter Pilot** avatar overlay for logged-in **Gemini**, **ChatGPT**, and **Claude** web apps — zero API keys, zero extra login required.
 
 ## Repository Structure
@@ -16,7 +16,8 @@ This file provides context and guidelines for Claude Code when continuing work o
 ├── content.js             # Site-aware DOM observer, monotonic progress bar, drag/hide, i18n, 7 otter states
 ├── styles.css             # Floating stage, circular 3D otter badge, keyframe motion animations, progress bar
 ├── popup.html / popup.js  # Extension popup: expression preview buttons, size slider (60–160%), show/hide toggle
-├── assets/otter/          # 7 generated 3D otter pilot portraits (idle, happy, thinking, talking, surprised, wink, sleepy)
+├── assets/otter/          # Pilot outfit: 7 3D otter portraits (idle, happy, thinking, talking, surprised, wink, sleepy)
+├── assets/otter/engineer/ # AI Engineer outfit: same 7 file names (made in Google Flow / Nano Banana 3, 1024x1024 JPG)
 ├── README.md              # English docs with expression showcase gallery
 └── LICENSE                # MIT License (Copyright (c) 2026 ksy8624)
 ```
@@ -32,6 +33,7 @@ This file provides context and guidelines for Claude Code when continuing work o
 7. **Temporary Hide (`×`):** Clicking `×` hides the avatar only for the current page session (must NOT persist `visible: false` to `chrome.storage.local`). Show the bottom-right reopen button while hidden, and reappear automatically on page reload.
 8. **Auto-sleepy:** Switch to `sleepy` after 45 seconds of inactivity; double-click triggers `wink`.
 9. **History Is Baseline:** Reply text already on the page (page load, chat switch via URL change) must NOT trigger `talking` or the progress bar. Growth only counts while generating, within 120s of a submit, or while already `thinking`/`talking`.
+10. **Outfits (Skins):** Stored as `skin` in `chrome.storage.local` (`pilot` default, `engineer`). Unknown values fall back to `pilot`. Switching applies instantly on open tabs.
 
 ## Verification Commands
 
@@ -44,7 +46,7 @@ node -e "JSON.parse(require('fs').readFileSync('manifest.json','utf8')); console
 ## Suggested Next Steps
 
 - Verify & fine-tune DOM selectors on live **ChatGPT** (`chatgpt.com`) and **Claude** (`claude.ai`) streaming replies.
-- Optional **skin switcher** (e.g. adding a *3D Otter AI Engineer* / *Astronaut* / *Detective* outfit variant alongside the Pilot).
+- More outfits (e.g. *Astronaut* / *Detective*): add a folder with the same 7 file names, register it in `SKIN_DIRS` (content.js), `web_accessible_resources` (manifest.json) and a `.skin-btn` (popup.html/js).
 - Optional **transparent cutout PNGs** (remove white/off-white background around the otter instead of the circular badge).
 - Add a real screen-recorded **GIF demo** to `README.md`.
 - Note: Use `gh` CLI for GitHub updates; `origin` is already set to `https://github.com/ksy8624/otter-skin-for-ai.git`.

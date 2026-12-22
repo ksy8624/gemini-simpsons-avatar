@@ -7,8 +7,10 @@ const isKo = uiLang.startsWith('ko');
 
 const I18N = isKo
   ? {
-      title: 'Gemini 3D 수달 아바타',
-      subtitle: '움직이는 표정 6종 + 대기 애니메이션',
+      title: 'AI 3D 수달 아바타',
+      subtitle: '움직이는 표정 7종 + 옷 2벌',
+      skinLabel: '옷 고르기',
+      skins: { pilot: '조종사', engineer: 'AI 엔지니어' },
       exprLabel: '표정 & 움직임 테스트',
       sizeLabel: '아바타 크기',
       hideAvatar: '아바타 숨기기',
@@ -24,8 +26,10 @@ const I18N = isKo
       },
     }
   : {
-      title: 'Gemini 3D Otter Avatar',
-      subtitle: '6+ animated expressions',
+      title: 'AI 3D Otter Avatar',
+      subtitle: '7 animated expressions + 2 outfits',
+      skinLabel: 'Outfit',
+      skins: { pilot: 'Pilot', engineer: 'AI Engineer' },
       exprLabel: 'Expression & motion test',
       sizeLabel: 'Avatar size',
       hideAvatar: 'Hide avatar',
@@ -46,6 +50,10 @@ document.getElementById('title').textContent = I18N.title;
 document.getElementById('subtitle').textContent = I18N.subtitle;
 document.getElementById('expr-label').textContent = I18N.exprLabel;
 document.getElementById('size-label').textContent = I18N.sizeLabel;
+document.getElementById('skin-label').textContent = I18N.skinLabel;
+document.querySelectorAll('.skin-btn[data-skin]').forEach((btn) => {
+  btn.querySelector('span').textContent = I18N.skins[btn.dataset.skin] || btn.dataset.skin;
+});
 
 document.querySelectorAll('.expr-btn[data-expr]').forEach((btn) => {
   btn.textContent = I18N.expr[btn.dataset.expr] || btn.dataset.expr;
@@ -55,13 +63,16 @@ const scaleRange = document.getElementById('scale-range');
 const scaleVal = document.getElementById('scale-val');
 const visibleBtn = document.getElementById('visible-btn');
 
-const DEFAULTS = { scale: 1.0, visible: true };
+const DEFAULTS = { scale: 1.0, visible: true, skin: 'pilot' };
 
 function render(cfg) {
   scaleRange.value = cfg.scale;
   scaleVal.textContent = `${Math.round(cfg.scale * 100)}%`;
   visibleBtn.textContent = cfg.visible ? I18N.hideAvatar : I18N.showAvatar;
   visibleBtn.classList.toggle('off', !cfg.visible);
+  document.querySelectorAll('.skin-btn[data-skin]').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.skin === cfg.skin);
+  });
 }
 
 function update(patch) {
@@ -83,6 +94,10 @@ visibleBtn.addEventListener('click', () => {
   chrome.storage.local.get(DEFAULTS, (current) => {
     update({ visible: !current.visible });
   });
+});
+
+document.querySelectorAll('.skin-btn[data-skin]').forEach((btn) => {
+  btn.addEventListener('click', () => update({ skin: btn.dataset.skin }));
 });
 
 document.querySelectorAll('.expr-btn[data-expr]').forEach((btn) => {
