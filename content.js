@@ -41,7 +41,8 @@
   const BASE_W = 240;
   const BASE_H = 290;
 
-  // Outfits ("skins"): each folder holds the same 7 expression images.
+  // Outfits ("skins"): each folder holds the same 7 expression images
+  // (transparent .webp cutouts made by tools/cutout.py from the .jpg originals).
   const SKIN_DIRS = { pilot: 'assets/otter', engineer: 'assets/otter/engineer' };
   const EXPRESSIONS = ['idle', 'happy', 'thinking', 'talking', 'surprised', 'wink', 'sleepy'];
   const SKIN_IMAGES = {};
@@ -49,7 +50,7 @@
     Object.entries(SKIN_DIRS).forEach(([skin, dir]) => {
       SKIN_IMAGES[skin] = {};
       EXPRESSIONS.forEach((name) => {
-        const url = chrome.runtime.getURL(`${dir}/${name}.jpg`);
+        const url = chrome.runtime.getURL(`${dir}/${name}.webp`);
         SKIN_IMAGES[skin][name] = url;
         const preload = new Image();
         preload.src = url;
@@ -327,6 +328,12 @@
       ],
     },
   };
+
+  root.dataset.site = host.includes('chatgpt.com') || host.includes('chat.openai.com')
+    ? 'chatgpt'
+    : host.includes('claude.ai')
+    ? 'claude'
+    : 'gemini';
 
   const activeAdapter = host.includes('chatgpt.com') || host.includes('chat.openai.com')
     ? SITE_ADAPTERS.chatgpt

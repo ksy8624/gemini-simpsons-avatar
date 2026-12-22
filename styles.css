@@ -119,6 +119,19 @@
   transform-origin: center bottom;
 }
 
+/* Site-tinted pastel backdrop behind the transparent otter cutout */
+#gskin-root[data-site="claude"] #gskin-otter-wrap {
+  background: radial-gradient(circle at 50% 35%, #fff4ec 0%, #ffd6ba 100%);
+}
+
+#gskin-root[data-site="gemini"] #gskin-otter-wrap {
+  background: radial-gradient(circle at 50% 35%, #f0f6ff 0%, #c8deff 100%);
+}
+
+#gskin-root[data-site="chatgpt"] #gskin-otter-wrap {
+  background: radial-gradient(circle at 50% 35%, #effbf5 0%, #c4eedc 100%);
+}
+
 #gskin-otter-img {
   width: 106%;
   height: 106%;

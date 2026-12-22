@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "AI 3D Otter Avatar (Gemini / ChatGPT / Claude)",
-  "version": "2.2.1",
+  "version": "2.3.0",
   "description": "Animated 3D otter avatar overlay (pilot / AI engineer outfits) for Gemini, ChatGPT, and Claude with 6+ expressions and a monotonic progress bar.",
   "permissions": ["storage"],
   "host_permissions": [
@@ -12,7 +12,7 @@
   ],
   "web_accessible_resources": [
     {
-      "resources": ["assets/otter/*.jpg", "assets/otter/engineer/*.jpg"],
+      "resources": ["assets/otter/*.webp", "assets/otter/engineer/*.webp"],
       "matches": [
         "https://gemini.google.com/*",
         "https://chatgpt.com/*",
